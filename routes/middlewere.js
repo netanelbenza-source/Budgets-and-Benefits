@@ -1,0 +1,16 @@
+
+
+export function ReturnMiddlewre(schema,request){
+    return (req,res,next)=>{
+        const result = schema.safeParse(req[request])
+        if (! result.success){
+            const err = new Error(result.error.format())
+            err.status = 400
+            next(err)
+        }
+
+        req[request] = result.data
+        return
+    }
+
+}
