@@ -10,6 +10,7 @@ export function ReturnMiddlewre(schema,request){
         }
 
         req[request] = result.data
+        next()
         return
     }
 

@@ -9,14 +9,16 @@ export function REPO() {
     console.log("update success");
   }
   async function FindUserById(id) {
-    const user = await collection.findOne({_id:id})
-    console.log(user)
-    
+    const user = await collection.findOne({soldierid:id})
+    return user
+  }
+  async function FindUsers() {
+    const user = await collection.find().toArray();
+    return user;
   }
 
-  return { InsertToMongo ,FindUserById};
+  return { InsertToMongo, FindUserById, FindUsers }
 }
 
 
-const g = REPO()
-
+const f = REPO() 
