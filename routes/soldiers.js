@@ -1,6 +1,6 @@
 import express from "express";
 import { ReturnMiddlewre } from "./middlewere.js";
-import { postBenefitBody, postBenefitparams ,patchBenefitBody} from "./schema.js";
+import { postBenefitBody, Benefitparams ,patchBenefitBody } from "./schema.js";
 import { GetRepo } from "../servers/serversMongo.js";
 import { REPO } from "../repo/mongo.js";
 
@@ -8,7 +8,6 @@ import { REPO } from "../repo/mongo.js";
 
 
 export const soldier = express.Router();
-
 soldier.post(
   "/:soldierid/benefits",
   ReturnMiddlewre(postBenefitBody,"body"),
@@ -41,12 +40,13 @@ soldier.get('/:soldierid/benefits',async(req,res,next)=>{
 })
 
 
-soldier.patch('/:soldierId/benefits',ReturnMiddlewre(patchBenefitBody,'body'),async (req,res,next)=>{
+soldier.patch('/:soldierid/benefits',ReturnMiddlewre(patchBenefitBody,'body'),async (req,res,next)=>{
     try{
         const repo = GetRepo(REPO)
-        res.status(200).json({message:"true",user:user})}
+        const update = await repo.patchUser(req.params.soldierid,req.body)
+        res.status(200).json({message:"true",user:update})}
         catch(err){
-        console.log(err.message)
+        next(err)
 
     }
 

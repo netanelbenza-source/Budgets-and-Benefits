@@ -1,4 +1,4 @@
-import {z} from 'zod'
+import {string, z} from 'zod'
 
 
 
@@ -12,7 +12,7 @@ export const postBenefitBody = z.object({
 })
 
 
-export const postBenefitparams = z.object({
+export const Benefitparams = z.object({
     solderid:z.coerce.number().int()
 })
 
@@ -23,6 +23,17 @@ export const patchBenefitBody = z.object({
     decisionReason:z.string(),
     budgetApproved:z.boolean(),
     decisionDate:z.string().optional()
+})
+
+
+
+export const postBudet = z.object({
+    unit:z.string(),
+    benfitType:z.enum(['giftcard','diningHall']),
+    month:z.string(),
+    allocatedAmount:z.number()
+
+
 })
 
 
