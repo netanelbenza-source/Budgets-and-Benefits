@@ -6,7 +6,7 @@ export function ReturnMiddlewre(schema,request){
         if (! result.success){
             const err = new Error(result.error.format())
             err.status = 400
-            next(err)
+            return next(err)
         }
 
         req[request] = result.data

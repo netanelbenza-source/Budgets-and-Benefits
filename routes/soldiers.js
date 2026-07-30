@@ -21,7 +21,7 @@ soldier.post(
     await repo.postSolder(record)
     res.status(201).json({message:'Benefit record updated'})}
     catch(err){
-        console.log(err.message)
+        next(err)
     }
 
 
@@ -29,14 +29,13 @@ soldier.post(
 );
 
 
-soldier.get('/:soldierId/benefits',async(req,res,next)=>{
+soldier.get('/:soldierid/benefits',async(req,res,next)=>{
     try{
         const repo = GetRepo(REPO)
-        const user = await repo.getListbyid(req.params.soldierId)
-        console.log(user)
+        const user = await repo.getListbyid(req.params.soldierid)
         res.status(200).json({message:"true",user:user})}
         catch(err){
-        console.log(err.message)
+        next(err)
 
     }
 })

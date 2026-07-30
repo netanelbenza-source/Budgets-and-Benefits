@@ -16,6 +16,13 @@ server.use('/budget',budget)
 
 
 
+function hendleError(err,req,res,next){
+    const status = err.status || 500
+    res.status(status).json({success:false,message:err.message|| 'Intrenal server error'})
+
+}
+
+server.use(hendleError)
 
 
 server.listen(process.env.PORT,()=>{

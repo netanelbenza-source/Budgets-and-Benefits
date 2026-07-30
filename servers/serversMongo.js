@@ -4,10 +4,7 @@ export function GetRepo(repo) {
   async function postSolder(detail) {
     const { id, body } = detail;
     const isfind = await repo().FindUserById(id);
-    console.log(isfind)
-    console.log(1)
     if (isfind) {
-      console.log('dddddddddddddddddddd')
       const err = new Error("A benefit is already registered for this soldier");
       err.status = 409;
       throw err;
@@ -63,10 +60,10 @@ export function GetRepo(repo) {
   
   async function getListbyid(id){
     const User = await repo().FindUserById(id)
-    if (User === null){
+    if (!User){
         const err = new Error("not found");
         err.status = 404;
-        return err}
+        throw err}
 
     return User  } 
 
