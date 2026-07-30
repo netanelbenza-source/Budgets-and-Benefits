@@ -38,6 +38,14 @@ export const postBudet = z.object({
 
 
 
+export const getBudet = z.object({
+    unit:z.string().optional(),
+    month:z.string().optional(),
+    benefitType:z.string().optional()
+})
+
+
+
 
 
 

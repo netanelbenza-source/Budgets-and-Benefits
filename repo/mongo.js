@@ -1,4 +1,3 @@
-import { date } from "zod";
 import { db } from "../conection/mongoDb.js";
 import { ObjectId } from "mongodb";
 
@@ -18,12 +17,13 @@ export function REPO() {
     return user;
   }
   async function updateToUser(id,date,body){
-    await collection.findOneAndUpdate(
+    const up = await collection.findOneAndUpdate(
       {soldierid:id,'history.endData':null},
       {$set:{'history.$.endData':date,currentType:body.benefitType},
       $push:{history:body}},
       {returnDocument:'after'}
      )
+    return up
     
   }
 
@@ -32,3 +32,12 @@ export function REPO() {
 
 
 const f = REPO() 
+
+
+
+
+
+
+
+
+

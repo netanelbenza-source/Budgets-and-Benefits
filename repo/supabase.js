@@ -8,14 +8,21 @@ export function Repo(){
     return await supabase.from('budget').insert(body).select().single()}
 
    async function selectuser(body) {
-    return await supabase.from('budget').select().match({unit:body.unit,benfitType:body.benfitType,month:body.month})}
+    return await supabase.from('budget').select().match(body)}
+
+
+   async function selectuserformspendtransaction(body) {
+    return await supabase.from('spend transaction').select().match(body)} 
 
 
 
 
-  return{baseCreate,selectuser}
+  return{baseCreate,selectuser,selectuserformspendtransaction}
 
 }
+
+
+
 
 
 

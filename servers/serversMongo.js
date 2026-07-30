@@ -1,7 +1,7 @@
 function isPrime(num) {
   if (num <= 1) return false;
   for (let i = 2; i <= Math.sqrt(num); i++) {
-    if (num % 2 === 0) return false;
+    if (num % i === 0) return false;
   }
   return true;
 }
@@ -78,17 +78,17 @@ export function GetRepo(repo) {
     const date = body.decisionDate ? new Date(body.decisionDate) : new Date();
     const targate = new Date(date.getFullYear(), 0, 1);
     const newDate = date - targate;
-    const day = Math.floor(newDate / (100 * 60 * 60 * 24)) + 1;
+    const day = Math.floor(newDate / (1000 * 60 * 60 * 24)) + 1;
     if (isPrime(day)) {
       const message = { revertd: true, reson: "he budget was cancelled." };
       const user = await getListbyid(id);
       console.log(user)
-      const new_message = [...user, ...message];
+      const new_message = {...user, ...message};
       console.log(new_message)
       return new_message;
     }
     const { benefitType, details, decisionReason, budgetApproved, startData } = body
-    const update = await repo().updateToUser(id,body,day)
+    const update = await repo().updateToUser(id,day,body)
     return update
     
   }
@@ -96,9 +96,3 @@ export function GetRepo(repo) {
   return { postSolder, getListbyid, patchUser };
 }
 
-// const a = {'cardprovider':1,'monthlyvalue':2,'validmerchants':3}
-
-// const list = ['cardprovidr','monthlyvalue','validmerchants']
-// const bolien = Object.keys(a).every(key => list.includes(key))
-
-// console.log(bolien)
